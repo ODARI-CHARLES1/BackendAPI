@@ -1,4 +1,4 @@
-from fastapi import FastAPI # type: ignore
+from fastapi import FastAPI ,HTTPException# type: ignore
 import numpy as np
 from enum import IntEnum
 from typing import List,Optional
@@ -76,7 +76,7 @@ def create_todos(todo: TodoCreate):
 def update_todo(todo_id:int,updated_todo:TodoUpdate):
     existing_id=[item['todo_id'] for item in all_todos]
     if existing_id==None:
-        return {"Message":"The todo id doesnt exist"}
+        raise HTTPException(404,"Todo Not Found")
     else:
         for todo in all_todos:
             if todo.todo_id==todo_id:
@@ -91,7 +91,6 @@ def delete_todo(todo_id:int):
         if todo.Todo_id==todo_id:
             deleted_todo=all_todos.pop(index)
             return deleted_todo
-    return "Error the todo_id doesnt exist."
-        
+    raise HTTPException(404,"Todo Not Found")
 
 
