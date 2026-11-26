@@ -58,4 +58,29 @@ def create_todos(todo: dict):
     all_todos.append(new_todo)
     return all_todos
 
+#Updating todo by providing the id
+@app.put("/todos/{todo_id}")
+def update_todo(todo_id:int,updated_todo:dict):
+    existing_id=[item['todo_id'] for item in all_todos]
+    if existing_id==None:
+        return {"Message":"The todo id doesnt exist"}
+    else:
+        for todo in all_todos:
+            if todo['todo_id']==todo_id:
+                todo['todo_name']=updated_todo['todo_name']
+                todo['todo_description']=updated_todo['todo_description']
+                return todo
+
+
+
+#Deleting the todo by providing the todo_id
+@app.delete("/todo/{todo_id}")
+def delete_todo(todo_id:int):
+    for index,todo in enumerate(all_todos):
+        if todo['todo_id']==todo_id:
+            deleted_todo=all_todos.pop(index)
+            return {"Deleted Todo":deleted_todo}
+    return "Error the todo_id doesnt exist."
+        
+
 
