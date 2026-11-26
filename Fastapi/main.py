@@ -1,7 +1,7 @@
 from fastapi import FastAPI # type: ignore
 import numpy as np
 
-
+#PEFORMING CRUD OPERATIONS 
 #Creating a sudo database to practice with
 all_todos=[
     {
