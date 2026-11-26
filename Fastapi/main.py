@@ -1,6 +1,6 @@
 from fastapi import FastAPI # type: ignore
 import numpy as np
-from enum import Enum
+from enum import IntEnum
 from typing import List,Optional
 from pydantic import BaseModel,Field
 
@@ -48,13 +48,13 @@ def index():
 def caclulation(number):
     return {"Solution":np.sqrt(int(number))}
 
-@app.get("/todos/{todo_id}")
+@app.get("/todos/{todo_id}",response_model=Todo)
 def get_todos(todo_id):
     for todo in all_todos:
-        if todo['todo_id']==int(todo_id):
-            return {"Result":todo}
+        if todo.todo_id==int(todo_id):
+            return todo
 
-@app.get("/todos/{first_n}")
+@app.get("/todos/{first_n}",response_model=List[Todo])
 def get_todos(first_n=None):
     if first_n==None:
         return all_todos
@@ -66,11 +66,8 @@ def create_todos(todo: TodoCreate):
     existing_ids = [item["todo_id"] for item in all_todos]
     new_todo_id = int(np.max(existing_ids)) + 1 if existing_ids else 1
 
-    new_todo = {
-        "todo_id": new_todo_id,
-        "todo_name": todo['todo_name'],
-        "todo_description": todo['todo_description'],
-    }
+    new_todo=Todo(todo_id=new_todo_id,todo_name=todo.todo_name,todo_description=todo.todo_description,priority=todo.priority)
+
     all_todos.append(new_todo)
     return all_todos
 
@@ -87,15 +84,13 @@ def update_todo(todo_id:int,updated_todo:TodoUpdate):
                 todo.todo_description=updated_todo['todo_description']
                 return todo
 
-
-
 #Deleting the todo by providing the todo_id
-@app.delete("/todo/{todo_id}")
+@app.delete("/todo/{todo_id}",response_model=Todo)
 def delete_todo(todo_id:int):
     for index,todo in enumerate(all_todos):
-        if todo['todo_id']==todo_id:
+        if todo.Todo_id==todo_id:
             deleted_todo=all_todos.pop(index)
-            return {"Deleted Todo":deleted_todo}
+            return deleted_todo
     return "Error the todo_id doesnt exist."
         
 
