@@ -60,9 +60,9 @@ def get_todos(first_n=None):
         return all_todos
     else:
         return all_todos[0:int(first_n)]
-
-@app.post("/todos", status_code=201)
-def create_todos(todo: dict):
+#Creating a todo list
+@app.post("/todos", status_code=201,response_model=Todo)
+def create_todos(todo: TodoCreate):
     existing_ids = [item["todo_id"] for item in all_todos]
     new_todo_id = int(np.max(existing_ids)) + 1 if existing_ids else 1
 
