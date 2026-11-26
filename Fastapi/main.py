@@ -1,5 +1,9 @@
 from fastapi import FastAPI # type: ignore
 import numpy as np
+from enum import Enum
+from typing import List,Optional
+from pydantic import BaseModel,Field
+
 
 #PEFORMING CRUD OPERATIONS 
 #Creating a sudo database to practice with
