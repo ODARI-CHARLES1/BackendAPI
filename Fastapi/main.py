@@ -75,8 +75,8 @@ def create_todos(todo: dict):
     return all_todos
 
 #Updating todo by providing the id
-@app.put("/todos/{todo_id}")
-def update_todo(todo_id:int,updated_todo:dict):
+@app.put("/todos/{todo_id}",response_model=Todo)
+def update_todo(todo_id:int,updated_todo:TodoUpdate):
     existing_id=[item['todo_id'] for item in all_todos]
     if existing_id==None:
         return {"Message":"The todo id doesnt exist"}
