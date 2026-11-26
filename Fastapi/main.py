@@ -1,0 +1,49 @@
+from fastapi import FastAPI # type: ignore
+import numpy as np
+
+
+#Creating a sudo database to practice with
+all_todos=[
+    {
+        "todo_id":1,
+        "todo_name":"sport",
+        "tod_description":"Play soccer"
+    },
+    {
+        "todo_id":2,
+        "todo_name":"study",
+        "tod_description":"Study Calculus"
+    },
+    {
+        "todo_id":2,
+        "todo_name":"service",
+        "tod_description":"Attend Tuesday services."
+    }
+]
+app=FastAPI()
+
+# GET ,POST,PUT,PATCH etc
+
+@app.get("/")
+def index():
+    return {"Messsage":"Testing.."}
+
+@app.get("/calculation")
+def caclulation(number):
+    return {"Solution":np.sqrt(int(number))}
+
+@app.get("/todos/{todo_id}")
+def get_todos(todo_id):
+    for todo in all_todos:
+        if todo['todo_id']==int(todo_id):
+            return {"Result":todo}
+
+@app.get("/todos/{first_n}")
+def get_todos(first_n=None):
+    if first_n==None:
+        return all_todos
+    else:
+        return all_todos[0:int(first_n)]
+
+
+
