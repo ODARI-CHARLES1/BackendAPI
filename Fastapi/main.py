@@ -45,5 +45,17 @@ def get_todos(first_n=None):
     else:
         return all_todos[0:int(first_n)]
 
+@app.post("/todos", status_code=201)
+def create_todos(todo: dict):
+    existing_ids = [item["todo_id"] for item in all_todos]
+    new_todo_id = int(np.max(existing_ids)) + 1 if existing_ids else 1
+
+    new_todo = {
+        "todo_id": new_todo_id,
+        "todo_name": todo['todo_name'],
+        "todo_description": todo['todo_description'],
+    }
+    all_todos.append(new_todo)
+    return all_todos
 
 
