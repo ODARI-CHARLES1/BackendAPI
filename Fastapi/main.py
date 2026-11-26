@@ -14,7 +14,6 @@ class TodoBase(BaseModel):
     todo_description:str=Field(...,min_length=3,max_length=512,description="Description of the todo")
     priority:Priority=Field(default=Priority.LOW,description='Priority of the todod') #Instance of priority
 
-
 class TodoCreate(TodoBase):
     pass
 
