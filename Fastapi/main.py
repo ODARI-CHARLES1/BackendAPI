@@ -82,9 +82,9 @@ def update_todo(todo_id:int,updated_todo:dict):
         return {"Message":"The todo id doesnt exist"}
     else:
         for todo in all_todos:
-            if todo['todo_id']==todo_id:
-                todo['todo_name']=updated_todo['todo_name']
-                todo['todo_description']=updated_todo['todo_description']
+            if todo.todo_id==todo_id:
+                todo.todo_name=updated_todo['todo_name']
+                todo.todo_description=updated_todo['todo_description']
                 return todo
 
 
