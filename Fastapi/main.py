@@ -4,6 +4,30 @@ from enum import Enum
 from typing import List,Optional
 from pydantic import BaseModel,Field
 
+class Priority(IntEnum):
+    LOW=3
+    MEDIUM=2
+    HIGH=1
+
+class TodoBase(BaseModel):
+    todo_name:str=Field(...,min_length=3,max_length=512,description="Name of the todo")
+    todo_description:str=Field(...,min_length=3,max_length=512,description="Description of the todo")
+    priority:Priority=Field(default=Priority.LOW,description='Priority of the todod') #Instance of priority
+
+
+class TodoCreate(TodoBase):
+    pass
+
+class Todo(TodoBase):
+    Todo_id:int=Field(...,description="Unique identifier of the todo")
+    pass
+
+class TodoUpdate(BaseModel):
+    todo_name:Optional[str]=Field(None,min_length=3,max_length=512,description="Name of the todo")
+    todo_description:Optional[str]=Field(None,min_length=3,max_length=512,description="Description of the todo")
+    priority:Optional[Priority]=Field(default=Priority.LOW,description='Priority of the todod')
+
+
 
 #PEFORMING CRUD OPERATIONS 
 #Creating a sudo database to practice with
