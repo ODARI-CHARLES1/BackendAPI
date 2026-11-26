@@ -32,22 +32,10 @@ class TodoUpdate(BaseModel):
 #PEFORMING CRUD OPERATIONS 
 #Creating a sudo database to practice with
 all_todos=[
-    {
-        "todo_id":1,
-        "todo_name":"sport",
-        "tod_description":"Play soccer"
-    },
-    {
-        "todo_id":2,
-        "todo_name":"study",
-        "tod_description":"Study Calculus"
-    },
-    {
-        "todo_id":2,
-        "todo_name":"service",
-        "tod_description":"Attend Tuesday services."
-    }
+    Todo(todo_id=1,todo_name='sports',todo_description='Playing football',priority=Priority.LOW)
 ]
+
+
 app=FastAPI()
 
 # GET ,POST,PUT,PATCH etc
